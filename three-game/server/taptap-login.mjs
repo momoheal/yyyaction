@@ -53,6 +53,8 @@ async function readCode(req) {
 }
 
 async function handleLogin(req, res) {
+  // TEMP-ORIGIN-LOG: 临时记录请求头，拿到 Origin 后删除
+  console.log('[temp-origin]', JSON.stringify({ method: req.method, url: req.url, origin: req.headers.origin ?? null }));
   if ((req.url === '/' || req.url === '/healthz') && (req.method === 'GET' || req.method === 'HEAD')) {
     res.writeHead(204, { 'Cache-Control': 'no-store' });
     res.end();
